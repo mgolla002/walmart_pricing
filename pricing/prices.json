@@ -1,0 +1,9 @@
+{
+  "items": {
+    "1001": {"name": "Wireless Headphones", "price": 59.99, "offer_price": null},
+    "1002": {"name": "Air Fryer", "price": 89.99, "offer_price": null},
+    "1003": {"name": "Smart TV 43in", "price": 299.00, "offer_price": null},
+    "1004": {"name": "Coffee Maker", "price": 39.99, "offer_price": null},
+    "1005": {"name": "Blender", "price": 49.99, "offer_price": null}
+  }
+}
