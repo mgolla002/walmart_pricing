@@ -16,3 +16,12 @@ def test_offer_rules():
         offer = data["offer_price"]
         if offer is not None:
             assert 0 < offer < data["price"], f"bad offer for {item_id}"
+
+def test_christmas_offer_items():
+    items = load_items()
+    expected = {"1001": 44.99, "1002": 69.99, "1003": 249.00}
+    for item_id, offer in expected.items():
+        assert items[item_id]["offer_price"] == offer
+    # Items outside the offer stay at regular price.
+    assert items["1004"]["offer_price"] is None
+    assert items["1005"]["offer_price"] is None
