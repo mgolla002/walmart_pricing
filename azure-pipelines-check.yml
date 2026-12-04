@@ -1,0 +1,30 @@
+trigger: none
+pr: none
+
+parameters:
+- name: imageTag
+  displayName: Image tag to check (example 2)
+  type: string
+  default: '1'
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: ghcr-vars
+  - name: img
+    value: ghcr.io/mgolla002/walmart_pricing   # exact lowercase name from GitHub Packages
+
+steps:
+- script: |
+    echo "$(GHCR_TOKEN)" | docker login ghcr.io -u $(GHCR_USER) --password-stdin
+    docker pull $(img):${{ parameters.imageTag }}
+    docker run -d -p 8080:8000 --name pricing $(img):${{ parameters.imageTag }}
+    curl -s --retry 10 --retry-delay 2 --retry-connrefused http://localhost:8080/version
+    echo
+    for id in 1001 1002 1003 1004 1005; do
+      curl -s http://localhost:8080/items/$id
+      echo
+    done
+    docker logs pricing
+  displayName: Pull image, run it and print all prices
